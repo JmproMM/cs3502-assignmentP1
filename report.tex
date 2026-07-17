@@ -1,0 +1,53 @@
+\documentclass[12pt]{article}
+
+\usepackage[margin=1in]{geometry}
+
+\title{CS 3502: Operating Systems\\Project 1: Multi-Threaded Banking System}
+\author{Jonathan Mears}
+\date{July 16, 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+This project demonstrates concurrent programming using POSIX threads in C. A banking system was used to demonstrate race conditions, mutex synchronization, deadlock, and deadlock prevention.
+
+\section{Phase 1: Race Condition}
+
+Four teller threads accessed the same bank account without synchronization. Because multiple threads modified the shared balance at the same time, race conditions occurred and the final balance was often incorrect.
+
+\section{Phase 2: Mutex Protection}
+
+A pthread mutex was added to protect the shared account. Each thread locked the account before updating the balance and unlocked it afterward. This produced the correct final balance every run.
+
+\section{Phase 3: Deadlock}
+
+Two threads transferred money between two accounts while locking them in opposite order. Each thread waited for the other lock, creating a deadlock.
+
+\section{Phase 4: Deadlock Resolution}
+
+The deadlock was prevented by always locking the lower account ID first. This removed circular wait and allowed every transfer to complete successfully.
+
+\section{Challenges}
+
+\begin{itemize}
+\item Making the race condition occur consistently.
+\item Creating a reliable deadlock.
+\item Testing synchronization between threads.
+\end{itemize}
+
+\section{Performance Observations}
+
+Phase 1 completed quickly but produced incorrect results because there was no synchronization.
+
+Phase 2 was slightly slower because threads waited for the mutex, but the results were always correct.
+
+Phase 4 prevented deadlock while maintaining the correct account balances.
+
+\section{Conclusion}
+
+This project demonstrated race conditions, mutex synchronization, deadlock, and deadlock prevention using POSIX threads. The four phases showed the importance of protecting shared resources and using consistent lock ordering.
+
+\end{document}

@@ -1,0 +1,9 @@
+phase1
+phase2
+phase3
+phase4
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
